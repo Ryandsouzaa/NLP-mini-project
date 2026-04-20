@@ -1,77 +1,98 @@
-# Biomedical Named Entity Recognition (BioNER) & Entity Linking
+# NEXUS MedNLP v2.0 ?? 
 
-## Project Overview
+> *"Unleash the full power of clinical AI analysis through an immersive, high-performance cyber-interface."*
 
-This project implements a sophisticated **Biomedical Named Entity Recognition (Named Entity Normalization/Linking)** system. In unstructured clinical text, the same medical condition can be referred to by dozens of different names (e.g., synonyms, acronyms, or misspellings). For example, "Heart Attack", "MI", and "Myocardial Infarction" are usually treated as distinct strings. 
+**NEXUS** bridges the gap between state-of-the-art Natural Language Processing and bleeding-edge UI design. Built for the modern clinical data scientist, NEXUS allows you to extract, normalize, and interactively query unstructured medical text with the speed and aesthetics of a futuristic command center.
 
-This application bridges that gap through **Entity Linking (Normalization)**â€”mapping variable text mentions to a single, unique canonical Identifier from standardized ontologies like MeSH (Medical Subject Headings) or subsets of the UMLS.
+Say goodbye to sterile, clinical dashboards and hello to **A.I. Override**, **Telemetry Matrices**, and **Real-Time Data Extraction** powered by HuggingFace and Gemini.
 
-This project was built over 1-2 weeks and integrates advanced Natural Language Processing with a modern web interface.
+---
 
-## System Architecture
+## ?? The Pitch: Why NEXUS?
 
-The project is split into two robust services:
+Healthcare generates petabytes of unstructured text—clinical notes, discharge summaries, and pathology reports. Traditional tools parsing this data feel antiquated and slow. 
 
-1. **Backend (Python / FastAPI / HuggingFace Transformers)**
-2. **Frontend (Next.js / React / Tailwind CSS)**
+**NEXUS changes the paradigm.** 
+By combining a robust FastAPI Python backend running specialized BioBERT NER models with a stunning, Framer Motion-powered Next.js frontend, NEXUS doesn't just analyze your data; it *immerses* you in it. 
 
-### The Artificial Intelligence Pipeline
-The core NLP pipeline utilizes contextual embeddings via **HuggingFace Transformers**. 
-- **Model Used:** `alvaroalon2/biobert_diseases_ner` 
-- **Training Data:** The model was fine-tuned on the prestigious **NCBI Disease Dataset** (`https://www.ncbi.nlm.nih.gov/research/bionlp/Data/disease/`). It excels at identifying disease and condition mentions within complex clinical texts with high precision.
-- **Normalization (Entity Linking):** Identified spans are then processed through a mapping pipeline. For the scope of this project (and avoiding full UMLS licensing constraints), a comprehensive mock dictionary links common variations of diseases to their unique **MeSH IDs** (e.g., mapping "Heart Attack" to `D009203`).
+Whether you are scrubbing PHI (Protected Health Information), mapping chaotic disease mentions to standardized MeSH ontologies, or leveraging the integrated Gemini A.I. assistant to cross-reference patient histories, NEXUS delivers a seamless, zero-latency, sci-fi-inspired experience.
 
-## Features
+---
 
-- **Real-time Clinical Text Analysis:** Paste unstructured EHR notes and immediately see detected biomedical entities.
-- **Document Upload processing (.txt):** Drag and drop clinical text files to process them natively with the backend pipeline.
-- **Interactive Highlighting UI:** Identified concepts are uniquely highlighted within the context of the text, preventing context loss.
-- **Canonical ID Resolution:** Hovering over an identified entity will reveal its normalized name, standard Ontology (e.g., MeSH), and canonical Unique ID. This facilitates effective aggregation and coding of medical data.
-- **Confidence Scores:** The model provides a confidence metric (`score`) for each span it extracts.
+## ? Core Features
 
-## Setup Instructions
+### ?? Advanced NLP Engine (Backend)
+- **BioMedical NER**: Pinpoint extraction of diseases, symptoms, and medical conditions using HuggingFace (lvaroalon2/biobert_diseases_ner) fine-tuned on the NCBI dataset.
+- **Entity Normalization (Linking)**: Maps chaotic mentions ("Heart Attack", "MI") to canonical MeSH IDs for standardized data aggregation.
+- **Zero-Shot PHI Redaction**: Intelligent detection and masking of sensitive health information (Names, Dates, Locations).
+- **A.I. Summarization**: DistilBART-cnn-12-6 architecture automatically condenses verbose medical backgrounds into critical telemetry markers.
 
-### 1. Backend Setup
+### ?? NEXUS v2.0 Interface (Frontend)
+- **Futuristic Cyber-HUD**: Dark matter aesthetics featuring #050914 depths, cyan glows, and monospace tactical readouts.
+- **Interactive Telemetry**: Real-time distribution metrics and node state analysis using custom dark-mode Recharts.
+- **System A.I. Override**: A fluid, slide-in drawer powered by ramer-motion housing an integrated Gemini Flash Chatbot that lets you "converse" with your clinical dataset.
+- **Data Matrix Export**: One-click .CSV telemetry dumping for offline analysis.
 
-The backend utilizes `FastAPI` to expose the ML pipeline via REST.
+---
 
-```bash
+## ?? System Architecture
+
+1. **Backend**: Python 3.10+, FastAPI, HuggingFace Transformers, Google Generative AI (Gemini).
+2. **Frontend**: Next.js (App Router), React 18, Tailwind CSS v4, Framer Motion, Recharts, Lucide React.
+
+---
+
+## ??? Initialization Sequence (Setup)
+
+### 1. Core Server (Backend)
+The backend utilizes FastAPI to expose the ML pipeline via REST.
+
+\\\ash
 cd backend
-python -m venv venv
 
-# On Windows
-.\venv\Scripts\activate
-# On Mac/Linux
-source venv/bin/activate
+# Activate virtual environment
+.\venv\Scripts\activate  # Windows
+source venv/bin/activate # Mac/Linux
 
+# Install dependencies
 pip install -r requirements.txt
 
-# Start the server (runs on localhost:8000)
+# Ignite server (Localhost:8000)
 python main.py
-```
+\\\
 
-### 2. Frontend Setup
-
+### 2. Holographic Interface (Frontend)
 The frontend utilizes Next.js with the new App router.
 
-```bash
+\\\ash
 cd frontend
+
+# Install node dependencies
 npm install
 
-# Start the development server (runs on localhost:3000)
+# Optional: Add your Gemini API Key in \.env.local\ for A.I. Override
+# NEXT_PUBLIC_GEMINI_API_KEY=your_key_here
+
+# Launch development environment (Localhost:3000)
 npm run dev
-```
+\\\
 
-## How to Test
+---
 
-1. Ensure the Python backend is running (`python main.py`) and Next.js is running (`npm run dev`).
-2. Open your browser and navigate to `http://localhost:3000`.
-3. Enter clinical text like: 
-   > "The patient presented with a severe heart attack and has a history of type 2 diabetes. She was previously monitored for hypertension."
-4. Click **Analyze Text**. The backend will return the recognized bounding box coordinates and their linking metadata, which the frontend will beautifully display.
+## ?? Simulation Protocol (Testing)
 
-## Future Work
+1. Ensure the Python Core (python main.py) and Next.js Interface (
+pm run dev) are both online.
+2. Access the network via http://localhost:3000.
+3. Input or upload clinical text telemetry via the central dropzone.
+   > *"The patient presented with a severe heart attack and has a history of type 2 diabetes. She was previously monitored for hypertension but requires immediate cardiac care."*
+4. Engage the **Process Telemetry** directive.
+5. Watch the dashboard light up with highlighted text, Pie/Bar chart distributions, and JSON raw dumps. Open the **A.I. Override** sidebar to discuss the patient's condition with the Nexus A.I.
 
-- **UMLS Integration:** With an active UMLS API License from NLM (`https://www.nlm.nih.gov/research/umls/index.html`), the internal `MOCK_ONTOLOGY` can be replaced with direct MetaMap API calls.
-- **Broader NLP Span:** Incorporating BioBERT models fine-tuned on JNba or ChemProt datasets for discovering Chemicals and Genes alongside Diseases.
-- **Overlapping Entities:** Handling complex nested NER (e.g., differentiating between "Lung Cancer" and "Non-Small Cell Lung Cancer" in the same bounding area). 
+---
+
+## ?? Future Directives
+
+- **Live UMLS Integration**: Replace local mock ontologies with live MetaMap API calls via the NLM.
+- **Expanded Semantic Nets**: Incorporate BioBERT models fine-tuned on ChemProt for Genes, Drugs, and Chemical interaction mapping.
+- **Multi-Modal Ingestion**: Support parsing of DICOM images and raw PDF scans directly into the telemetry analyzer.
